@@ -1,66 +1,55 @@
-# Kings contract value
+# Aston Villa season forecast
 
-**The question:** Which Sacramento Kings contracts gave the team the most and least for its money in 2018-19?
+**The question:** How many points should Aston Villa's ownership expect next season, and where is the club likely to finish?
 
-**My recommendation:** Buddy Hield was the best contract, producing about $17.8 million more than he was paid. Harrison Barnes was the worst, at about $20.9 million less.
+**My recommendation:** Expect a top-10 finish, and put more money into developing and scouting attacking players. Scoring more goals is the club's route to a higher finish.
 
-![Surplus value of each Kings contract, from Buddy Hield at the top to Harrison Barnes at the bottom](outputs/main_chart.png)
+![Distribution of Aston Villa's simulated season points, centered near 59](outputs/main_chart.png)
 
 ## The evidence
 
-Surplus value is what a player's production was worth, minus his salary.
+I simulated the season 1,000 times, using results from the 2020-21 Premier League season.
 
-| | Player | VORP | Salary | Surplus value |
-|---|---|---|---|---|
-| **Best** | Buddy Hield | 2.7 | $3.8M | +$17.8M |
-| | De'Aaron Fox | 2.3 | $5.5M | +$12.9M |
-| | Willie Cauley-Stein | 1.8 | $4.7M | +$9.7M |
-| **Worst** | Harrison Barnes | 0.4 | $24.1M | -$20.9M |
-| | Iman Shumpert | 0.0 | $11.0M | -$11.0M |
-| | Kosta Koufos | -0.2 | $8.7M | -$8.7M |
+| Measure | Result |
+|---|---|
+| Average points | 58.7 |
+| Middle half of simulated seasons | 54 to 64 points |
+| Average finish | About 8th |
+| Chance of a top-four finish | 10.3% |
+
+Aston Villa finished in 10th place or better in at least 75% of the simulated seasons.
+
+**Actual vs. expected:** In 2020-21, the club earned 55 points. Its goals scored and conceded suggested about 67, so it finished roughly 12 points below expectation. That was not among the five largest gaps in either direction in the 2011-12 to 2020-21 data.
 
 ## How I did it
 
-1. Matched player names between a salary list and Basketball-Reference's advanced stats.
-2. Kept one full-season row for each traded player, so nobody was counted twice.
-3. Valued each point of VORP (value over replacement player) at $8 million, then subtracted salary. Negative VORP counts as zero.
-
-I chose VORP because it compares players with a replacement-level player and accounts for playing time.
-
-## How much the $8 million matters
-
-The $8 million price is an assumption. At any price from $3 million to $12 million, the three best and three worst contracts stay the same, but the dollar amounts change.
+1. Used the Pythagorean method to estimate how many points each club should have earned from its goals scored and conceded.
+2. Rated each club's attack and defense against the league average.
+3. Used those ratings in a Poisson model to estimate the chance of a win, draw or loss in all 380 matches.
+4. Simulated the full season 1,000 times (Monte Carlo) and recorded Aston Villa's points and finish.
 
 ## Limitations
 
-- Injuries, limited playing time and a poor tactical fit can all lower VORP.
-- Traded players are judged on their full season and full salary, including games for other teams. Harrison Barnes and Iman Shumpert are both affected.
-- Alec Burks also played for the Kings but is left out because the salary list does not include him.
-- The three best contracts all belong to players on rookie deals, which have capped pay. Part of their surplus comes from league rules.
+- The model does not include home advantage.
+- It does not know which players are on the roster or how the team changes its system for different opponents.
+- The forecast uses the 2020-21 clubs and ratings, so it does not account for promoted and relegated clubs or transfers.
+- The Pythagorean method here uses a standard exponent of 2 and does not adjust for draws. It tends to expect too many points from strong teams.
+- The simulation has no fixed random seed, so results change slightly with each run.
 
 ## AI use
 
-I used Google Gemini to spot-check code and to help write the name matching and the chart. I used Claude to clean up the code, add the price check, and draft and edit this README from my original memo.
-
-My code builds on a starter notebook provided by my course professor.
+I used Gemini to draft the code and Claude to draft the README.md file. I edited where necessary. 
 
 ## Run it yourself
 
-The data is not included. Create a `data` folder here with two files:
+The data is not included. The notebook needs a file named `epl_pathway.csv`, provided for the course, with one row per club per season and these columns: `season_label`, `team_name`, `matches_played`, `wins`, `draws`, `losses`, `goals_for`, `goals_against`, `points`, `points_per_match`.
 
-| File | Columns needed | Source |
-|---|---|---|
-| `data/salaries.csv` | `player_name`, `salary_usd` | 2018-19 Kings salaries, provided for the course and not shared here |
-| `data/advanced_stats.csv` | `Player`, `Tm`, `VORP` | [Basketball-Reference, 2018-19 advanced stats](https://www.basketball-reference.com/leagues/NBA_2019_advanced.html): every row for each player who appeared for Sacramento, including the combined row for traded players |
-
-Then run this from the same folder:
-
-```
-pip install -r ../requirements.txt
-jupyter notebook kings_contract_value.ipynb
-```
+1. Open `Sports_Analytics_Case2.ipynb` in Google Colab.
+2. Save the data file to your Google Drive and update the file path in the second cell.
+3. Click **Runtime**, then **Run all**.
 
 | File | What it is |
 |---|---|
-| `kings_contract_value.ipynb` | The full analysis |
-| `outputs/` | The surplus value chart |
+| `Sports_Analytics_Case2.ipynb` | The full analysis |
+| `outputs/` | The chart of simulated season points |
+

@@ -6,7 +6,7 @@
 
 ![Distribution of Aston Villa's simulated season points, centered near 59](outputs/main_chart.png)
 
-## The evidence
+## The evidence 
 
 I simulated the season 1,000 times, using results from the 2020-21 Premier League season.
 
